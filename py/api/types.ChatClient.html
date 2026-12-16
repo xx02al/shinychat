@@ -74,7 +74,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dbde6ece91fc58bf30abbd8587d2285d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-1e813ab646befc76a49ec748d55fbc6b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9719afc674ce289e30349337073dd759.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -138,6 +138,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li class="nav-item">
     <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Get Started</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../page-chat.html"> 
+<span class="menu-text">Page chat</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../migrating-to-0.8.0.html"> 
+<span class="menu-text">Migrating to v0.8.0</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../api/index.html" aria-current="page"> 
@@ -237,7 +245,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Shiny Express</span></a>
+ <span class="menu-text">Page chat</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -245,8 +253,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../api/express.Chat.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">express.Chat</span></a>
+  <a href="../api/types.ChatDrawerController.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">types.ChatDrawerController</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/page_chat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">page_chat</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/page_chat_theme.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">page_chat_theme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/chat_sidebar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">chat_sidebar</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/chat_nav_panel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">chat_nav_panel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/chat_drawer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">chat_drawer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/chat_ui_history.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">chat_ui_history</span></a>
   </div>
 </li>
       </ul>
@@ -254,12 +298,64 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Conversation history</span></a>
+ <span class="menu-text">Tool display</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/types.ToolResultDisplay.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">types.ToolResultDisplay</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/message_content.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">message_content</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/message_content_chunk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">message_content_chunk</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Shiny Express</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/express.Chat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">express.Chat</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/express.page_chat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">express.page_chat</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Conversation history</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/types.HistoryOptions.html" class="sidebar-item-text sidebar-link">
@@ -292,6 +388,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../api/types.ConversationRecordV1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">types.ConversationRecordV1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/types.ConversationRecordV2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">types.ConversationRecordV2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../api/types.ConversationMeta.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">types.ConversationMeta</span></a>
   </div>
@@ -300,13 +408,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
  <span class="menu-text">Testing</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/playwright.ChatController.html" class="sidebar-item-text sidebar-link">
@@ -331,6 +439,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a>
   <ul class="collapse">
   <li><a href="#shinychat.types.ChatClient.clear" id="toc-shinychat.types.ChatClient.clear" class="nav-link" data-scroll-target="#shinychat.types.ChatClient.clear">clear</a></li>
+  <li><a href="#shinychat.types.ChatClient.new_chat" id="toc-shinychat.types.ChatClient.new_chat" class="nav-link" data-scroll-target="#shinychat.types.ChatClient.new_chat">new_chat</a></li>
   <li><a href="#shinychat.types.ChatClient.set" id="toc-shinychat.types.ChatClient.set" class="nav-link" data-scroll-target="#shinychat.types.ChatClient.set">set</a></li>
   </ul></li>
   </ul></li>
@@ -377,9 +486,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><a href="#shinychat.types.ChatClient.clear">clear</a></td>
-<td>Clear chat messages and optionally reset the client’s turn history.</td>
+<td>Clear the chat and optionally reset the client’s turn history.</td>
 </tr>
 <tr class="even">
+<td><a href="#shinychat.types.ChatClient.new_chat">new_chat</a></td>
+<td>Start a new conversation, preserving the current saved history.</td>
+</tr>
+<tr class="odd">
 <td><a href="#shinychat.types.ChatClient.set">set</a></td>
 <td>Replace the chatlas client.</td>
 </tr>
@@ -388,7 +501,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="shinychat.types.ChatClient.clear" class="level3">
 <h3 class="anchored" data-anchor-id="shinychat.types.ChatClient.clear">clear</h3>
 <div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>types.ChatClient.clear(messages<span class="op">=</span><span class="va">None</span>, greeting<span class="op">=</span><span class="va">False</span>, client_history<span class="op">=</span><span class="st">'clear'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Clear chat messages and optionally reset the client’s turn history.</p>
+<p>Clear the chat and optionally reset the client’s turn history.</p>
+<p>This is a lower-level operation for chats without conversation history. <code>client_history</code> controls only the underlying client’s turns. When conversation history is enabled, use :meth:<code>new_chat</code> instead so the rendered chat, client turns, and persisted conversation remain synchronized.</p>
 <section id="parameters" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters">Parameters</h4>
 <table class="caption-top table">
@@ -442,13 +556,69 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 </section>
 </section>
-<section id="shinychat.types.ChatClient.set" class="level3">
-<h3 class="anchored" data-anchor-id="shinychat.types.ChatClient.set">set</h3>
-<div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>types.ChatClient.<span class="bu">set</span>(new_client, <span class="op">*</span>, sync<span class="op">=</span><span class="va">True</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Replace the chatlas client.</p>
-<p>If a response stream is currently running the swap is deferred until the stream completes.</p>
+<section id="shinychat.types.ChatClient.new_chat" class="level3">
+<h3 class="anchored" data-anchor-id="shinychat.types.ChatClient.new_chat">new_chat</h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>types.ChatClient.new_chat(greeting<span class="op">=</span><span class="va">False</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Start a new conversation, preserving the current saved history.</p>
+<p>This method is available only when conversation history is enabled. It captures the latest model context, clears the client turns and rendered messages, resets the active conversation ID, and updates the history drawer. If model capture fails, it warns the developer, keeps the already-saved conversation, and proceeds with the reset. Storage and reset errors, cancellation, and fatal errors still propagate.</p>
 <section id="parameters-1" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-1">Parameters</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>greeting</td>
+<td><a href="`bool`">bool</a></td>
+<td>When <code>True</code>, also clears the greeting and resolves the configured greeting for the new conversation.</td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="raises-1" class="level4 doc-section doc-section-raises">
+<h4 class="doc-section doc-section-raises anchored" data-anchor-id="raises-1">Raises</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td><a href="`ValueError`">ValueError</a></td>
+<td>If conversation history is not enabled.</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><a href="`RuntimeError`">RuntimeError</a></td>
+<td>If conversation history is still initializing (the initial restore decision is pending). The new chat is rejected before anything is cleared; retry after the history restore decision completes.</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><a href="`shiny`">shiny</a>.<a href="`shiny.types`">types</a>.<a href="`shiny.types.NotifyException`">NotifyException</a></td>
+<td>If an assistant response is currently streaming. To avoid this error, guard the call by checking <code>chat.latest_message_stream.status() != "running"</code> before calling :meth:<code>new_chat</code>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="shinychat.types.ChatClient.set" class="level3">
+<h3 class="anchored" data-anchor-id="shinychat.types.ChatClient.set">set</h3>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>types.ChatClient.<span class="bu">set</span>(new_client, <span class="op">*</span>, sync<span class="op">=</span><span class="va">True</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Replace the chatlas client.</p>
+<p>If a response stream is currently running the swap is deferred until the stream completes.</p>
+<section id="parameters-2" class="level4 doc-section doc-section-parameters">
+<h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-2">Parameters</h4>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -884,7 +1054,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Proudly supported by <a href="https://posit.co"><img src="https://posit.co/wp-content/uploads/2024/06/Posit-Logos-2024_horiz-full-color.svg" class="img-fluid" alt="Posit" width="65"></a></p>
+<p>Proudly supported by <a href="https://posit.co"><img src="https://www.tidyverse.org/posit-logo.svg" class="img-fluid" alt="Posit" width="65"></a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

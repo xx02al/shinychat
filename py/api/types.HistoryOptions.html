@@ -74,7 +74,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dbde6ece91fc58bf30abbd8587d2285d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-1e813ab646befc76a49ec748d55fbc6b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9719afc674ce289e30349337073dd759.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -138,6 +138,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li class="nav-item">
     <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Get Started</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../page-chat.html"> 
+<span class="menu-text">Page chat</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../migrating-to-0.8.0.html"> 
+<span class="menu-text">Migrating to v0.8.0</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../api/index.html" aria-current="page"> 
@@ -237,7 +245,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Shiny Express</span></a>
+ <span class="menu-text">Page chat</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -245,8 +253,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../api/express.Chat.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">express.Chat</span></a>
+  <a href="../api/types.ChatDrawerController.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">types.ChatDrawerController</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/page_chat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">page_chat</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/page_chat_theme.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">page_chat_theme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/chat_sidebar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">chat_sidebar</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/chat_nav_panel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">chat_nav_panel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/chat_drawer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">chat_drawer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/chat_ui_history.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">chat_ui_history</span></a>
   </div>
 </li>
       </ul>
@@ -254,12 +298,64 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Conversation history</span></a>
+ <span class="menu-text">Tool display</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/types.ToolResultDisplay.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">types.ToolResultDisplay</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/message_content.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">message_content</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/message_content_chunk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">message_content_chunk</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Shiny Express</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/express.Chat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">express.Chat</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/express.page_chat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">express.page_chat</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Conversation history</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/types.HistoryOptions.html" class="sidebar-item-text sidebar-link active">
@@ -292,6 +388,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../api/types.ConversationRecordV1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">types.ConversationRecordV1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/types.ConversationRecordV2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">types.ConversationRecordV2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../api/types.ConversationMeta.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">types.ConversationMeta</span></a>
   </div>
@@ -300,13 +408,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
  <span class="menu-text">Testing</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/playwright.ChatController.html" class="sidebar-item-text sidebar-link">
@@ -354,7 +462,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <table class="caption-top table">
 <colgroup>
 <col style="width: 0%">
-<col style="width: 4%">
+<col style="width: 3%">
 <col style="width: 94%">
 <col style="width: 0%">
 </colgroup>
@@ -370,7 +478,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td>restore_mode</td>
 <td>"Literal['browser', 'url', 'none', 'bookmark']"</td>
-<td>How a previous conversation is reloaded when the page opens. <code>"browser"</code> (the default) stores the active conversation ID in localStorage so it survives page reloads without changing the URL. <code>"url"</code> keeps the active conversation ID as a plain <code>?shinychat_conversation_id=&lt;id&gt;</code> query parameter so users can bookmark or share a link to a specific conversation; no Shiny server bookmarking is required. <code>"none"</code> disables automatic restore entirely. <code>"bookmark"</code> participates in Shiny server bookmarking: after every LLM response a fresh server bookmark is minted and the address bar updates to <code>?_state_id_=...</code>. Requires <code>bookmark_store="server"</code> in the Shiny app. On in-session conversation switches, navigates to the target conversation’s bookmark URL if one exists. Use this mode when the app uses Shiny bookmarks to capture full input state alongside the chat. Note: only the <code>values</code> dict captured by <code>@chat.history.on_save</code> callbacks is restored on in-session conversation switches — raw Shiny input values (sliders, text boxes, etc.) are <strong>not</strong> synced automatically. For <code>"browser"</code> and <code>"url"</code> modes, use <code>@chat.history.on_restore</code> to update them on both page-load and in-session switches. For <code>"bookmark"</code> mode, <code>@chat.history.on_restore</code> does <strong>not</strong> fire — Shiny’s native bookmark restore handles app state. Use <code>session.bookmark.on_restore</code> directly if you need to restore auxiliary UI state alongside the conversation. Values captured by <code>@chat.history.on_save</code> are persisted in the conversation record in this mode, but are never passed to <code>on_restore</code>.</td>
+<td>How a previous conversation is reloaded when the page opens. <code>"browser"</code> (the default) stores the active conversation ID in localStorage so it survives page reloads without changing the URL. <code>"url"</code> keeps the active conversation ID as a plain <code>?shinychat_conversation_id=&lt;id&gt;</code> query parameter so users can bookmark or share a link to a specific conversation; no Shiny server bookmarking is required. <code>"none"</code> disables automatic restore entirely. <code>"bookmark"</code> participates in Shiny server bookmarking: after every LLM response a fresh server bookmark is minted and the address bar updates to <code>?_state_id_=...</code>. Requires <code>bookmark_store="server"</code> in the Shiny app. On in-session conversation switches, the switch happens in place (no page reload) and the address bar soft-updates to the target conversation’s <code>?_state_id_=...</code> URL if one exists. Use this mode when the app uses Shiny bookmarks to capture full input state alongside the chat. The <code>values</code> dict captured by <code>@chat.history.on_save</code> callbacks is recorded per exchange (the conversation’s starting values are recorded on its initial checkpoint) and restored by <code>@chat.history.on_restore</code> in every restore mode, including <code>"bookmark"</code>: the callbacks receive the values recorded at the selected position, after the target conversation becomes active. <code>on_restore</code> also runs when browsing to a sibling or another position and before an edit, retry, or regenerate starts replacement work from the retained parent, so each position shows its own saved values. Raw Shiny input values (sliders, text boxes, etc.) are not synced automatically; use <code>on_restore</code> to update them.</td>
 <td><code>'browser'</code></td>
 </tr>
 <tr class="even">
@@ -802,7 +910,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Proudly supported by <a href="https://posit.co"><img src="https://posit.co/wp-content/uploads/2024/06/Posit-Logos-2024_horiz-full-color.svg" class="img-fluid" alt="Posit" width="65"></a></p>
+<p>Proudly supported by <a href="https://posit.co"><img src="https://www.tidyverse.org/posit-logo.svg" class="img-fluid" alt="Posit" width="65"></a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

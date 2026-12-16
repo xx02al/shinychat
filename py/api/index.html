@@ -39,7 +39,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dbde6ece91fc58bf30abbd8587d2285d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-1e813ab646befc76a49ec748d55fbc6b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9719afc674ce289e30349337073dd759.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -101,6 +101,14 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Get Started</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../page-chat.html"> 
+<span class="menu-text">Page chat</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../migrating-to-0.8.0.html"> 
+<span class="menu-text">Migrating to v0.8.0</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../api/index.html" aria-current="page"> 
@@ -200,7 +208,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Shiny Express</span></a>
+ <span class="menu-text">Page chat</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -208,8 +216,44 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../api/express.Chat.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">express.Chat</span></a>
+  <a href="../api/types.ChatDrawerController.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">types.ChatDrawerController</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/page_chat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">page_chat</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/page_chat_theme.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">page_chat_theme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/chat_sidebar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">chat_sidebar</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/chat_nav_panel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">chat_nav_panel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/chat_drawer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">chat_drawer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/chat_ui_history.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">chat_ui_history</span></a>
   </div>
 </li>
       </ul>
@@ -217,12 +261,64 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Conversation history</span></a>
+ <span class="menu-text">Tool display</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/types.ToolResultDisplay.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">types.ToolResultDisplay</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/message_content.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">message_content</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/message_content_chunk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">message_content_chunk</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Shiny Express</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/express.Chat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">express.Chat</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/express.page_chat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">express.page_chat</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Conversation history</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/types.HistoryOptions.html" class="sidebar-item-text sidebar-link">
@@ -255,6 +351,18 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../api/types.ConversationRecordV1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">types.ConversationRecordV1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/types.ConversationRecordV2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">types.ConversationRecordV2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../api/types.ConversationMeta.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">types.ConversationMeta</span></a>
   </div>
@@ -263,13 +371,13 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
  <span class="menu-text">Testing</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/playwright.ChatController.html" class="sidebar-item-text sidebar-link">
@@ -291,6 +399,8 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#shinychat-reference" id="toc-shinychat-reference" class="nav-link active" data-scroll-target="#shinychat-reference">shinychat Reference</a>
   <ul class="collapse">
   <li><a href="#shiny-core" id="toc-shiny-core" class="nav-link" data-scroll-target="#shiny-core">Shiny Core</a></li>
+  <li><a href="#page-chat" id="toc-page-chat" class="nav-link" data-scroll-target="#page-chat">Page chat</a></li>
+  <li><a href="#tool-display" id="toc-tool-display" class="nav-link" data-scroll-target="#tool-display">Tool display</a></li>
   <li><a href="#shiny-express" id="toc-shiny-express" class="nav-link" data-scroll-target="#shiny-express">Shiny Express</a></li>
   <li><a href="#conversation-history" id="toc-conversation-history" class="nav-link" data-scroll-target="#conversation-history">Conversation history</a></li>
   <li><a href="#testing" id="toc-testing" class="nav-link" data-scroll-target="#testing">Testing</a></li>
@@ -320,7 +430,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td><a href="../api/types.ChatMessage.html#shinychat.types.ChatMessage">types.ChatMessage</a></td>
-<td></td>
+<td>A chat message with ordered content segments.</td>
 </tr>
 <tr class="even">
 <td><a href="../api/types.Attachment.html#shinychat.types.Attachment">types.Attachment</a></td>
@@ -337,6 +447,60 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </section>
+<section id="page-chat" class="level2">
+<h2 class="anchored" data-anchor-id="page-chat">Page chat</h2>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><a href="../api/types.ChatDrawerController.html#shinychat.types.ChatDrawerController">types.ChatDrawerController</a></td>
+<td>Control the artifact panel associated with a :class:<code>~shinychat.Chat</code>.</td>
+</tr>
+<tr class="even">
+<td><a href="../api/page_chat.html#shinychat.page_chat">page_chat</a></td>
+<td>Create a full-window page containing one persistent chat interface.</td>
+</tr>
+<tr class="odd">
+<td><a href="../api/page_chat_theme.html#shinychat.page_chat_theme">page_chat_theme</a></td>
+<td>Create a theme for :func:<code>~shinychat.page_chat</code>.</td>
+</tr>
+<tr class="even">
+<td><a href="../api/chat_sidebar.html#shinychat.chat_sidebar">chat_sidebar</a></td>
+<td>Configure a sidebar for :func:<code>~shinychat.page_chat</code>.</td>
+</tr>
+<tr class="odd">
+<td><a href="../api/chat_nav_panel.html#shinychat.chat_nav_panel">chat_nav_panel</a></td>
+<td>Configure a secondary navigation page for :func:<code>~shinychat.page_chat</code>.</td>
+</tr>
+<tr class="even">
+<td><a href="../api/chat_drawer.html#shinychat.chat_drawer">chat_drawer</a></td>
+<td>Configure content displayed adjacent to a chat interface.</td>
+</tr>
+<tr class="odd">
+<td><a href="../api/chat_ui_history.html#shinychat.chat_ui_history">chat_ui_history</a></td>
+<td>Create a conversation-history view bound to a chat.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tool-display" class="level2">
+<h2 class="anchored" data-anchor-id="tool-display">Tool display</h2>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><a href="../api/types.ToolResultDisplay.html#shinychat.types.ToolResultDisplay">types.ToolResultDisplay</a></td>
+<td>Customize the condensed display for a tool result.</td>
+</tr>
+<tr class="even">
+<td><a href="../api/message_content.html#shinychat.message_content">message_content</a></td>
+<td>Extract content from various message types into a ChatMessage.</td>
+</tr>
+<tr class="odd">
+<td><a href="../api/message_content_chunk.html#shinychat.message_content_chunk">message_content_chunk</a></td>
+<td>Extract content from various message chunk types into a ChatMessage.</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="shiny-express" class="level2">
 <h2 class="anchored" data-anchor-id="shiny-express">Shiny Express</h2>
 <table class="caption-top table">
@@ -344,6 +508,10 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td><a href="../api/express.Chat.html#shinychat.express.Chat">express.Chat</a></td>
 <td></td>
+</tr>
+<tr class="even">
+<td><a href="../api/express.page_chat.html#shinychat.express.page_chat">express.page_chat</a></td>
+<td>Create the sole top-level UI item for a full-window Express chat page.</td>
 </tr>
 </tbody>
 </table>
@@ -370,7 +538,15 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td><a href="../api/types.ConversationRecord.html#shinychat.types.ConversationRecord">types.ConversationRecord</a></td>
-<td></td>
+<td>The CURRENT conversation record version (v2).</td>
+</tr>
+<tr class="even">
+<td><a href="../api/types.ConversationRecordV1.html#shinychat.types.ConversationRecordV1">types.ConversationRecordV1</a></td>
+<td>The legacy v1 linear record (py 0.6.x-0.7.2, R 0.5.0).</td>
+</tr>
+<tr class="odd">
+<td><a href="../api/types.ConversationRecordV2.html#shinychat.types.ConversationRecordV2">types.ConversationRecordV2</a></td>
+<td>The v2 exchange-tree record, isolated from the released v1 model.</td>
 </tr>
 <tr class="even">
 <td><a href="../api/types.ConversationMeta.html#shinychat.types.ConversationMeta">types.ConversationMeta</a></td>
@@ -798,7 +974,7 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Proudly supported by <a href="https://posit.co"><img src="https://posit.co/wp-content/uploads/2024/06/Posit-Logos-2024_horiz-full-color.svg" class="img-fluid" alt="Posit" width="65"></a></p>
+<p>Proudly supported by <a href="https://posit.co"><img src="https://www.tidyverse.org/posit-logo.svg" class="img-fluid" alt="Posit" width="65"></a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
