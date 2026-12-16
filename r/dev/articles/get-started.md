@@ -79,12 +79,12 @@ library(shiny)
 library(shinychat)
 
 ui <- bslib::page_fluid(
-  chat_ui("chat")
+  chat_ui("chat", history = FALSE)
 )
 
 server <- function(input, output, session) {
   chat <- ellmer::chat_openai()
-  
+
   observeEvent(input$chat_user_input, {
     stream <- chat$stream_async(input$chat_user_input)
     chat_append("chat", stream)
@@ -112,14 +112,15 @@ library(shiny)
 library(shinychat)
 
 ui <- bslib::page_fluid(
-  # Add a chat UI element
-  chat_ui("chat")
+  # Add a chat UI element. `history = FALSE` unlocks the message box at
+  # startup because this app builds its chat loop by hand (no chat_server()).
+  chat_ui("chat", history = FALSE)
 )
 
 server <- function(input, output, session) {
   # Initialize a chat with your chosen model provider
   chat <- ellmer::chat_openai(system_prompt = "You are a helpful assistant.")
-  
+
   # Listen for user input and communicate with the model
   observeEvent(input$chat_user_input, {
     stream <- chat$stream_async(input$chat_user_input)
@@ -176,20 +177,22 @@ vignette. Generally, we recommend writing the system prompt in a
 separate markdown file, but if your prompt is short you can also supply
 it directly as a string to the `system_prompt` argument.
 
-### Add messages and suggestions
+### Add greetings and suggestions
 
 #### On startup
 
-You can specify messages to show when the chat first loads by using
-[`chat_ui()`](https://posit-dev.github.io/shinychat/r/dev/reference/chat_ui.md)’s
-`messages` argument. You can use markdown or HTML to format these
-messages.
+To show a greeting when the chat first loads, set the `greeting`
+argument of
+[`chat_ui()`](https://posit-dev.github.io/shinychat/r/dev/reference/chat_ui.md)
+or
+[`page_chat()`](https://posit-dev.github.io/shinychat/r/dev/reference/page_chat.md).
+You can format the greeting with markdown or HTML.
 
 ``` r
 
 chat_ui(
     id = "chat",
-    messages = "**Hello!** How can I help you today?"
+    greeting = "**Hello!** How can I help you today?"
 )
 ```
 
@@ -199,13 +202,13 @@ message.](images/chat-messages.png)
 Screenshot of a chatbot with a welcome message.
 
 You can also suggest inputs to the user by adding the `suggestion` CSS
-class to the relevant portions of the message. Similarly, use the
+class to the relevant portions of the greeting. Similarly, use the
 `submit` class to make clicking on the suggestion submit the input
 automatically.
 
 ``` r
 
-messages <-
+greeting <-
   '
   **Hello!** How can I help you today?
 
@@ -218,7 +221,7 @@ messages <-
 ui <- bslib::page_fillable(
   chat_ui(
     id = "chat",
-    messages = messages
+    greeting = greeting
   )
 )
 ```
@@ -235,11 +238,11 @@ cards instead of inline chips. Each suggestion accepts an optional
 suggestion’s body becomes the card description. For ordered lists
 (`<ol>`), the list-item number is included in the heading.
 
-Messages can also contain arbitrary Shiny UI
-[components](https://shiny.posit.co/r/components/), so you could even
-include something like a
+Greetings can also contain arbitrary Shiny UI
+[components](https://shiny.posit.co/r/components/). For example, include
+a
 [tooltip](https://shiny.posit.co/r/components/display-messages/tooltips/)
-to provide additional details on demand.
+to provide more details on demand.
 
 #### Mid-conversation
 
@@ -263,6 +266,111 @@ prompt:
 
 ## Layouts
 
+### Full-window page with navigation
+
+For a full-window chat with navigation, use
+[`page_chat()`](https://posit-dev.github.io/shinychat/r/dev/reference/page_chat.md).
+It owns the page container, the mounted chat, and the responsive
+app-menu sidebar. The example below uses a local echo response, so it
+can be run without an LLM provider:
+
+``` r
+
+library(shiny)
+library(shinychat)
+
+artifact_content <- function(label) {
+  tags$div(
+    tags$h3("Preview"),
+    tags$p(label)
+  )
+}
+
+ui <- page_chat(
+  "Assistant",
+  greeting = "Welcome! Ask a question to get started.",
+  # This app answers with a hand-written loop, so unlock the composer at
+  # startup; connect chat_server() instead to keep the message box locked
+  # until history is ready.
+  history = FALSE,
+  toolbar = bslib::toolbar(
+    actionButton("show_preview", "Show preview")
+  ),
+  toolbar_global = bslib::toolbar(
+    bslib::input_dark_mode(),
+    actionButton("help", "Help")
+  ),
+  sidebar = chat_sidebar(
+    tags$p("Home tools"),
+    history = FALSE,
+    open = "open"
+  ),
+  pages_navbar = list(
+    chat_nav_panel(
+      "About",
+      tags$p("This is a secondary page."),
+      value = "about",
+    ),
+    chat_nav_panel(
+      "Settings",
+      tags$p("Settings live here."),
+      value = "settings",
+      sidebar = chat_sidebar(
+        tags$p("Settings menu"),
+        width = 320,
+        open = "closed"
+      ),
+      toolbar = bslib::toolbar(
+        actionButton("save_settings", "Save settings")
+      )
+    )
+  ),
+  drawer = chat_drawer(
+    artifact_content("Initial preview"),
+    title = "Preview"
+  )
+)
+
+server <- function(input, output, session) {
+  observeEvent(input$chat_user_input, {
+    chat_append("chat", paste0("You said: ", input$chat_user_input))
+  })
+
+  observeEvent(input$show_preview, {
+    chat_drawer_show(
+      "chat",
+      content = artifact_content("Preview opened from the server"),
+      title = "Preview"
+    )
+  })
+}
+
+shinyApp(ui, server)
+```
+
+This is the
+[`page_chat()`](https://posit-dev.github.io/shinychat/r/dev/reference/page_chat.md)
+equivalent of `bslib::page_fillable(chat_ui("chat", fill = TRUE))`. Do
+not wrap
+[`page_chat()`](https://posit-dev.github.io/shinychat/r/dev/reference/page_chat.md)
+in another page container or pass `height`, `fill`, or `show_history`;
+those options belong to the page. Use
+[`chat_ui()`](https://posit-dev.github.io/shinychat/r/dev/reference/chat_ui.md)
+directly when the chat is embedded alongside other top-level UI or
+inside an existing `bslib` layout.
+
+Set `history = TRUE` in a
+[`chat_sidebar()`](https://posit-dev.github.io/shinychat/r/dev/reference/chat_sidebar.md)
+when the chat is connected to
+[`chat_server()`](https://posit-dev.github.io/shinychat/r/dev/reference/chat_app.md).
+Use
+[`chat_drawer_update()`](https://posit-dev.github.io/shinychat/r/dev/reference/chat_drawer_update.md),
+[`chat_drawer_hide()`](https://posit-dev.github.io/shinychat/r/dev/reference/chat_drawer_hide.md),
+and
+[`chat_drawer_toggle()`](https://posit-dev.github.io/shinychat/r/dev/reference/chat_drawer_toggle.md)
+for subsequent artifact updates. Artifact content may contain ordinary
+Shiny inputs and outputs.
+
 ### Screen-filling layout
 
 Use
@@ -271,13 +379,58 @@ with `fillable_mobile = TRUE` if you want the chatbot input to stay
 anchored at the bottom of the page and the chat to fill the remaining
 space.
 
+This remains the compatible choice when the page contains other
+top-level content or when you need to compose the chat with an existing
+`bslib` layout.
+
 ``` r
 
 ui <- bslib::page_fillable(
-  chat_ui("chat", messages = "Welcome!"),
+  chat_ui("chat", greeting = "Welcome!"),
   fillable_mobile = TRUE
 )
 ```
+
+Use
+[`bslib::toolbar()`](https://rstudio.github.io/bslib/reference/toolbar.html)
+to group controls in every page-chat toolbar. `toolbar` is scoped to the
+home page. Navigation pages default to `toolbar = NULL`, which omits the
+scoped segment; their `chat_nav_panel(toolbar = bslib::toolbar(...))`
+supplies a page-specific replacement. Use
+`toolbar_global = bslib::toolbar(...)` for actions that remain mounted
+across every page. It is rendered after the active scoped toolbar. When
+omitted, `toolbar_global` contains bslib’s dark/light mode toggle; pass
+`toolbar_global = NULL` to opt out. The controls move between the
+desktop header and mobile app menu without duplicating their Shiny IDs
+or losing state.
+
+`pages_navbar` also accepts bslib navigation items. A standard
+[`bslib::nav_panel()`](https://rstudio.github.io/bslib/reference/nav-items.html)
+uses the normal page-chat content width with no page-specific sidebar or
+toolbar; use
+[`chat_nav_panel()`](https://posit-dev.github.io/shinychat/r/dev/reference/chat_nav_panel.md)
+when a page needs those options.
+[`bslib::nav_menu()`](https://rstudio.github.io/bslib/reference/nav-items.html)
+supports nested menus,
+[`bslib::nav_item()`](https://rstudio.github.io/bslib/reference/nav-items.html)
+adds non-selecting navigation UI, and
+[`bslib::nav_spacer()`](https://rstudio.github.io/bslib/reference/nav-items.html)
+separates items.
+[`bslib::nav_panel_hidden()`](https://rstudio.github.io/bslib/reference/nav-items.html)
+creates an unlisted panel.
+
+The package includes runnable navigation and artifact-control examples.
+They use local echo responses, so no provider credentials are required:
+
+``` r
+
+shiny::runExample("page-chat-navigation", package = "shinychat")
+shiny::runExample("page-chat-drawer-controls", package = "shinychat")
+```
+
+The [R example
+source](https://github.com/posit-dev/shinychat/tree/main/pkg-r/inst/examples-shiny)
+is available in the repository.
 
 ![Screenshot of a chatbot filling the
 page.](images/chat-page_fillable.png)
@@ -302,10 +455,9 @@ ui <- bslib::page_sidebar(
   sidebar = sidebar(
     chat_ui(
       "chat",
-      messages = list(
-        "Welcome! Here is a <span class='suggestion'>suggestion</span>."
-      ),
-      height = "100%"
+      greeting = "Welcome! Here is a <span class='suggestion'>suggestion</span>.",
+      height = "100%",
+      history = FALSE
     ),
     width = 300,
     style = "height: 100%;"
@@ -316,7 +468,7 @@ ui <- bslib::page_sidebar(
 
 server <- function(input, output, session) {
   chat <- ellmer::chat_openai()
-  
+
   observeEvent(input$chat_user_input, {
     stream <- chat$stream_async(input$chat_user_input)
     chat_append("chat", stream)
@@ -358,7 +510,8 @@ ui <- page_fillable(
     ),
     chat_ui(
       id = "chat",
-      messages = "Hello! How can I help you today?"
+      greeting = "Hello! How can I help you today?",
+      history = FALSE
     )
   ),
   fillable_mobile = TRUE
@@ -366,7 +519,7 @@ ui <- page_fillable(
 
 server <- function(input, output, session) {
   chat <- ellmer::chat_openai()
-  
+
   observeEvent(input$chat_user_input, {
     stream <- chat$stream_async(input$chat_user_input)
     chat_append("chat", stream)
@@ -527,7 +680,14 @@ shinychat supports cancelling an in-progress AI response. When
 cancellation is enabled, a stop button appears in the chat input area
 during streaming. Users can also press Escape while the chat has focus
 to cancel the current response. Any partial response already received is
-preserved in the chat history.
+preserved in the chat history. With
+[`chat_server()`](https://posit-dev.github.io/shinychat/r/dev/reference/chat_app.md)
+history, the stopped exchange is saved as cancelled with what it
+displayed. After an ordinary ellmer response is stopped, you can keep
+chatting from the partial reply, and Retry starts it again once the
+stopped response has finished. A stopped slash command or
+[`chat_append()`](https://posit-dev.github.io/shinychat/r/dev/reference/chat_append.md)
+stream cannot be continued, but Retry or Edit starts it again.
 
 ### Using `chat_server()` (recommended)
 
@@ -581,7 +741,7 @@ The key steps are:
 ``` r
 
 ui <- page_fillable(
-  chat_ui("chat", enable_cancel = TRUE)
+  chat_ui("chat", enable_cancel = TRUE, history = FALSE)
 )
 
 server <- function(input, output, session) {
@@ -659,7 +819,7 @@ string to a list of ellmer `Content` objects. Use the splice operator
 ``` r
 
 ui <- page_fillable(
-  chat_ui("chat", allow_attachments = TRUE)
+  chat_ui("chat", allow_attachments = TRUE, history = FALSE)
 )
 
 server <- function(input, output, session) {

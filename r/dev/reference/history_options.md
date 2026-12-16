@@ -27,32 +27,38 @@ history_options(
   is required. `"bookmark"` participates in Shiny server bookmarking:
   after every LLM response a fresh server bookmark is minted and the
   address bar updates to `?_state_id_=...`. Requires
-  `bookmarkStore = "server"` in the Shiny app options. On in-session
-  conversation switches, navigates to the target conversation's bookmark
-  URL if one exists. `"none"` disables automatic restore entirely.
+  `bookmarkStore = "server"` in the Shiny app options. Switching
+  conversations happens in place: the chat updates and the address bar
+  follows to that conversation's bookmark URL, without reloading the
+  page. `"none"` disables automatic restore entirely.
 
 - store:
 
   Storage backend: `"auto"` (default: memory in dev, file in
   production), `"memory"`, `"file"`, or a
   [ConversationStore](https://posit-dev.github.io/shinychat/r/dev/reference/ConversationStore.md)
-  R6 instance.
+  R6 instance. `"auto"` emits a once-per-session message announcing
+  which backend was chosen; set
+  `options(shinychat.history_options.store_auto.quiet = TRUE)` to
+  silence it.
 
 - scope:
 
   Storage namespace for conversations. A string, a `function(session)`
   returning a string, or `NULL` (default: uses `session$user` if
-  authenticated, otherwise a per-browser token). Pass a shared string to
-  allow multiple users to share history — for example
-  `session$groups[[1]]` to scope by group, or a constant like `"global"`
-  to share across all users.
+  authenticated, otherwise a per-browser token). With a per-browser
+  token, history actions and messages wait until the browser has sent
+  its token. Pass a shared string to allow multiple users to share
+  history — for example `session$groups[[1]]` to scope by group, or a
+  constant like `"global"` to share across all users.
 
 - title:
 
   Title generation strategy. `"auto"` (default) for LLM-generated
   titles, a `function(recorded_turns)` for custom titles, or `NULL` to
-  skip LLM titling (the conversation keeps its initial timestamp-based
-  name).
+  skip LLM titling (the conversation keeps its fallback title: the first
+  user message capped at 50 characters, ending in `"..."` when
+  truncated, or `"New chat"` when there is none).
 
 - max_store_mb:
 
@@ -62,5 +68,5 @@ history_options(
 
 ## Value
 
-A configuration object for use with
-[`chat_enable_history()`](https://posit-dev.github.io/shinychat/r/dev/reference/chat_enable_history.md).
+A configuration object for the `history` argument of
+[`chat_server()`](https://posit-dev.github.io/shinychat/r/dev/reference/chat_app.md).
